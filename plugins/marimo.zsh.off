@@ -1,0 +1,2 @@
+# marimo completions — rename to marimo.zsh to enable (only *.zsh files are loaded).
+eval "$(_MARIMO_COMPLETE=zsh_source marimo)"

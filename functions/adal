@@ -1,6 +1,6 @@
   local name="$1"
   local cmd="$2"
-  local file="$HOME/.zsh/conf.d/aliases.zsh"
+  local file="$HOME/.zsh/aliases.zsh"
 
   if [[ -z "$name" || -z "$cmd" ]]; then
     echo "Usage: adal <name> \"command\""

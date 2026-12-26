@@ -1,4 +1,4 @@
-# All PATH entries in one place; loaded by zprofile (login) and zshrc (via conf.d).
+# All PATH entries in one place; loaded by zprofile (login) and zshrc (non-login).
 # (N/) drops directories that don't exist; `typeset -U` keeps each entry once.
 typeset -gU path
 

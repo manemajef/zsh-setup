@@ -1,0 +1,11 @@
+# eval-cache NAME "COMMAND" — source COMMAND's output (a tool's shell init), cached.
+# The cache refreshes itself when NAME's binary is newer (e.g. after `brew upgrade`).
+local name=$1 cmd=$2 dir=$HOME/.cache/zsh/eval
+local binary=$commands[$name] cache=$dir/$name.zsh
+[[ -n $binary ]] || return 1
+[[ -d $dir ]] || mkdir -p $dir
+if [[ ! -f $cache || $binary -nt $cache ]]; then
+  eval "$cmd" >| $cache 2>/dev/null
+  zcompile $cache &>/dev/null &!
+fi
+source $cache

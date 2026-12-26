@@ -1,6 +1,7 @@
 # zshrc — interactive shells. ~/.zshrc is a symlink to this file.
-# Layout: conf.d/*.zsh (your config pieces, all loaded) · plugins.txt (antidote list) · secrets.zsh
-#         functions/ (shell functions + _completions) · bin/ (scripts, on PATH)
+# Layout: path.zsh · aliases.zsh · plugins.txt · secrets.zsh (core config, here at the root)
+#         plugins/ (your own features) · bin/ (commands) · functions/ (shell functions)
+#         completions/ (tab completion)
 
 # ---------- REX: hand new tabs to fish when `rexshell fish` is set ----------
 # Only for an interactive login shell inside REX; `$SHELL` stays zsh for tools/agents.
@@ -11,10 +12,11 @@ fi
 
 [[ -o interactive ]] && printf '\e[5 q'   # blinking bar cursor
 
-# ---------- environment ----------
+# ---------- core config ----------
 export EDITOR=nvim VISUAL=nvim
 export TMPS_DIR=$HOME/System/templates
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ENV_HINTS=1
+source $HOME/.zsh/path.zsh             # also loaded by zprofile; repeated for non-login shells
 [[ -f $HOME/.zsh/secrets.zsh ]] && source $HOME/.zsh/secrets.zsh
 
 # ---------- settings plugins read when they load ----------
@@ -30,18 +32,17 @@ typeset -ga ZSH_AUTOSUGGEST_IGNORE_WIDGETS=(
   '*cursor-*-hook' '*isearch-*' 'prompt_pure_*'
 )
 
-# ---------- functions: functions/<name> (autoloaded), functions/_<name> (completion) ----------
-setopt extended_glob
-fpath=($HOME/.zsh/functions $fpath)
-autoload -Uz $HOME/.zsh/functions/^_*(N.:t)
+# ---------- functions (autoloaded on first use) and completions ----------
+fpath=($HOME/.zsh/functions $HOME/.zsh/completions $fpath)
+autoload -Uz $HOME/.zsh/functions/*(N.:t)
 
-# cd keeps a stack of recent dirs (`-`, `1`..`9`, `dirh` to list it)
-setopt auto_pushd pushd_ignore_dups pushd_minus pushd_silent
+# options: extended globs; cd keeps a stack of recent dirs (`-`, `1`..`9`, `dirh` lists it)
+setopt extended_glob auto_pushd pushd_ignore_dups pushd_minus pushd_silent
 
-# ---------- plugins (antidote) ----------
-# Downloads live in ~/.zsh/.plugins; the generated loader in ~/.cache/zsh (rebuilt when
-# plugins.txt changes). Update everything with `antidote update`.
-export ANTIDOTE_HOME=$HOME/.zsh/.plugins
+# ---------- third-party plugins (antidote) ----------
+# List: plugins.txt. Downloads: ~/.local/share/antidote. Generated loader: ~/.cache/zsh
+# (rebuilt when plugins.txt changes). Update everything with `antidote update`.
+export ANTIDOTE_HOME=$HOME/.local/share/antidote
 zstyle ':antidote:bundle' use-friendly-names yes
 source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
 antidote load $HOME/.zsh/plugins.txt $HOME/.cache/zsh/plugins.zsh
@@ -50,11 +51,11 @@ antidote load $HOME/.zsh/plugins.txt $HOME/.cache/zsh/plugins.zsh
 # The plugin force-enables async when it loads, so unset it after its deferred load.
 zsh-defer unset ZSH_AUTOSUGGEST_USE_ASYNC
 
-# ---------- your config: every conf.d/*.zsh, alphabetically ----------
-# After plugins on purpose: your aliases/keys override plugin defaults (zephyr's editor
-# plugin resets all key bindings when it loads). path.zsh sorts before tools.zsh,
-# which needs the tools on PATH.
-for f in $HOME/.zsh/conf.d/*.zsh(N); do source $f; done; unset f
+# ---------- your plugins and aliases ----------
+# After third-party plugins on purpose, so yours win (zephyr's editor plugin resets all
+# key bindings when it loads). One feature per file; rename to *.off to disable one.
+for f in $HOME/.zsh/plugins/*.zsh(N); do source $f; done; unset f
+source $HOME/.zsh/aliases.zsh
 
 # ---------- completion ----------
 zstyle ':completion:*' menu select

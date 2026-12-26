@@ -2,4 +2,4 @@
 # ~/.zprofile is a symlink to this file. Installers that append here show up in `git diff`.
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
-source $HOME/.zsh/conf.d/path.zsh
+source $HOME/.zsh/path.zsh

@@ -1,6 +1,6 @@
-# keys.zsh — key bindings (loaded after plugins: zephyr's editor plugin resets all bindings).
-
-# Up/Down: search history for commands that start with what you've typed; cursor goes to end.
+# history-search — Up/Down search history for commands that start with what you've
+# typed; the cursor goes to the end. Loaded after zephyr's editor plugin, which resets
+# all key bindings when it loads.
 autoload -Uz history-search-end
 zle -N history-beginning-search-backward-end history-search-end
 zle -N history-beginning-search-forward-end history-search-end

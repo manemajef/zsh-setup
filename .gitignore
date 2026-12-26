@@ -2,9 +2,6 @@
 secrets.zsh
 secret.zsh
 
-# Plugin downloads (antidote) — re-cloned from plugins.txt
-.plugins/
-
 # Local state
 .rex-fish
 
