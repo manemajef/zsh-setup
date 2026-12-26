@@ -1,0 +1,2 @@
+#compdef rexshell
+_values 'shell' 'fish[new REX tabs start fish]' 'zsh[new REX tabs start zsh]'

@@ -1,0 +1,9 @@
+#compdef vm
+
+_values 'command' \
+  'up[start VM hidden and wait for ssh]' \
+  'down[graceful shutdown, force after 30s]' \
+  'kill[kill the VM process]' \
+  'pause[suspend VM]' \
+  'status[show VM state]' \
+  'ssh[ssh into VM or run a command]'

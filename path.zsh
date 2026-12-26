@@ -11,8 +11,8 @@ path_list=(
   "/opt/homebrew/sbin"
   "$HOME/.cargo/bin"
   "/Library/TeX/texbin"
-  "$HOME/scripts"
-  "/Applications/PyCharm.app/Contents/MacOS",
+  "$HOME/Scripts"
+  "/Applications/PyCharm.app/Contents/MacOS"
   "/Users/rotemsemah/.antigravity/antigravity"
 
 )

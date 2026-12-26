@@ -1,0 +1,32 @@
+#autoload
+vm() {
+  local name=${OS_VM:-OS26} host=${OS_VM_HOST:-os26} i
+  case ${1:-status} in
+    up)
+      if ! utmctl status $name | grep -q started; then
+        local -a flags
+        utmctl start --help 2>&1 | grep -q -- --hide && flags=(--hide)
+        utmctl start $flags $name || return
+      fi
+      printf 'waiting for %s' $host
+      for i in {1..45}; do
+        ssh -o ConnectTimeout=2 -o BatchMode=yes $host true 2>/dev/null && { print ' ✓'; return }
+        printf .; sleep 2
+      done
+      print ' timed out'; return 1 ;;
+    down)
+      utmctl status $name | grep -q stopped && { print "$name already stopped"; return }
+      utmctl stop --request $name || return
+      printf 'shutting down %s' $name
+      for i in {1..30}; do
+        utmctl status $name | grep -q stopped && { print ' ✓'; return }
+        printf .; sleep 1
+      done
+      print ' forcing'; utmctl stop --force $name ;;
+    kill)   utmctl stop --kill $name ;;
+    pause)  utmctl suspend $name ;;
+    status) utmctl status $name ;;
+    ssh)    shift; ssh $host "$@" ;;
+    *)      print 'usage: vm [up|down|kill|pause|status|ssh [cmd]]'; return 1 ;;
+  esac
+}
