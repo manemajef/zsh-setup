@@ -1,5 +1,5 @@
 # zshrc — interactive shells. ~/.zshrc is a symlink to this file.
-# Layout: plugins.txt (antidote list) · path.zsh · aliases.zsh · tools.zsh · secrets.zsh
+# Layout: plugins.txt (antidote list) · path.zsh · aliases.zsh · tools.zsh · keys.zsh · secrets.zsh
 #         functions/ (shell functions + _completions) · bin/ (scripts, on PATH)
 
 # ---------- REX: hand new tabs to fish when `rexshell fish` is set ----------
@@ -54,18 +54,8 @@ antidote load $HOME/.zsh/plugins.txt $HOME/.cache/zsh/plugins.zsh
 # The plugin force-enables async when it loads, so unset it after its deferred load.
 zsh-defer unset ZSH_AUTOSUGGEST_USE_ASYNC
 
-# ---------- keys ----------
-# Up/Down: search history for commands starting with what you typed (cursor to end)
-autoload -Uz history-search-end
-zle -N history-beginning-search-backward-end history-search-end
-zle -N history-beginning-search-forward-end history-search-end
-bindkey '^[[A' history-beginning-search-backward-end
-bindkey '^[OA' history-beginning-search-backward-end
-bindkey '^[[B' history-beginning-search-forward-end
-bindkey '^[OB' history-beginning-search-forward-end
+source $HOME/.zsh/keys.zsh               # key bindings (after plugins: editor plugin sets the keymap)
 
 # ---------- completion ----------
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}'
-# New completion (functions/_foo, or one a brew install added) not showing? Rebuild now:
-alias compreset='run_compinit -f && print "completions rebuilt"'

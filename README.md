@@ -7,11 +7,12 @@ Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
 
 | Path | What |
 |---|---|
-| `zshenv` `zprofile` `zshrc` | The files zsh reads. `~/.zshenv`, `~/.zprofile`, `~/.zshrc` are symlinks to these, so anything an installer appends shows up in `git diff`. |
+| `zshenv` `zprofile` `zshrc` | The files zsh reads; `zshrc` sets options and decides what loads in which order. `~/.zshenv`, `~/.zprofile`, `~/.zshrc` are symlinks to these, so anything an installer appends shows up in `git diff`. |
 | `plugins.txt` | Plugin list. `antidote update` updates them all. |
 | `path.zsh` | Every PATH entry, in one list. |
 | `aliases.zsh` | Aliases. |
 | `tools.zsh` | Cached init for zoxide, direnv (refreshes itself after upgrades). |
+| `keys.zsh` | Key bindings (Up/Down history prefix search). |
 | `secrets.zsh` | API keys. **Gitignored**; fish reads it too. |
 | `bin/` | Scripts, on PATH: `bin/rm-bag` runs as `rm-bag` in any shell (zsh, fish, agents). |
 | `functions/` | Shell functions (only for things that must change the current shell, like `cd`), and `_name` completion files. |

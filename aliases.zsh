@@ -68,3 +68,6 @@ alias gl='git pull'
 alias gb='git branch'
 alias gcb='git checkout -b'
 alias grmc='git rm --cached'
+
+# zsh: rebuild completions now (e.g. after adding functions/_foo or a brew install)
+alias compreset='run_compinit -f && print "completions rebuilt"'
