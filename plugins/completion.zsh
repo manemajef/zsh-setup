@@ -14,3 +14,20 @@ zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}'   # case-insensitiv
 # Enter accepts the highlighted match. Arrows/Tab move.
 bindkey -M menuselect '^?' send-break
 bindkey -M menuselect '^H' send-break
+
+# ---------- where completions come from ----------
+# 1. Tools installed by brew put _tool in /opt/homebrew/share/zsh/site-functions.
+# 2. Yours: ~/.zsh/completions/_name.
+# 3. CLIs that print their own: list them here (generated into ~/.cache/zsh/completions).
+gen-completion rex "rex completion zsh"
+
+# The completion cache (zcompdump) is reused for 20h without looking for new files.
+# Rebuild it as soon as any completion folder changed (a file added or removed changes
+# the folder's time), so new tools complete right away. Costs microseconds.
+() {
+  local dump=${ZSH_COMPDUMP:-$HOME/.cache/zsh/zcompdump} d
+  [[ -f $dump ]] || return 0
+  for d in $fpath; do
+    if [[ $d -nt $dump ]]; then rm -f $dump $dump.zwc; return 0; fi
+  done
+}

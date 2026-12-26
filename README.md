@@ -26,7 +26,11 @@ Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
   `#!/usr/bin/env -S uv run --script` with inline dependencies.
 - **A function that changes the shell** (cd, activate, export): `functions/<name>`
   holding just the body. Fish needs its own copy in `~/.config/fish/functions/`.
-- **A completion**: `completions/_<name>` (first line `#compdef <name>`); then run `compreset`.
+- **A completion you write**: `completions/_<name>` (first line `#compdef <name>`). Picked up
+  by the next shell.
+- **A CLI that prints its own** (`tool completion zsh`): add `gen-completion tool "tool completion zsh"`
+  to `plugins/completion.zsh`. It regenerates after the tool updates. Brew-installed tools need
+  nothing: brew puts their completion in `/opt/homebrew/share/zsh/site-functions`.
 - **A feature or tool integration**: `plugins/<feature>.zsh`. For a tool's init script use
   `eval-cache <tool> "<tool> init zsh"` (cached, refreshes after upgrades).
 - **A third-party plugin**: a line in `plugins.txt` (add `kind:defer` unless it must load first).

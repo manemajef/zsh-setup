@@ -38,7 +38,7 @@ typeset -ga ZSH_AUTOSUGGEST_IGNORE_WIDGETS=(
 )
 
 # ---------- functions (autoloaded on first use) and completions ----------
-fpath=($HOME/.zsh/functions $HOME/.zsh/completions $fpath)
+fpath=($HOME/.zsh/functions $HOME/.zsh/completions $HOME/.cache/zsh/completions $fpath)
 autoload -Uz $HOME/.zsh/functions/*(N.:t)
 
 # options: extended globs; cd keeps a stack of recent dirs (`-`, `1`..`9`, `dirh` lists it)

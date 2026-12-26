@@ -1,0 +1,10 @@
+# gen-completion NAME "COMMAND" — for CLIs that print their own zsh completion
+# (`rex completion zsh`, `foo completions zsh`…). Saves it as _NAME in
+# ~/.cache/zsh/completions (on fpath) and regenerates when NAME's binary is newer.
+local name=$1 cmd=$2 dir=$HOME/.cache/zsh/completions
+local binary=$commands[$name] file=$dir/_$name
+[[ -n $binary ]] || return 1
+[[ -d $dir ]] || mkdir -p $dir
+if [[ ! -s $file || $binary -nt $file ]]; then
+  eval "$cmd" >| $file.tmp 2>/dev/null && [[ -s $file.tmp ]] && mv -f $file.tmp $file || rm -f $file.tmp
+fi
