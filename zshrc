@@ -21,7 +21,7 @@ source $HOME/.zsh/path.zsh             # also loaded by zprofile; repeated for n
 
 # ---------- prompt: pure | starship ----------
 # Change the default here. Try the other one in a single shell: ZSH_PROMPT=starship zsh
-: ${ZSH_PROMPT:=pure}
+: ${ZSH_PROMPT:=starship}
 is-pure-prompt() { [[ $ZSH_PROMPT == pure ]] }   # plugins.txt loads pure only if true
 
 # ---------- settings plugins read when they load ----------
@@ -61,7 +61,3 @@ zsh-defer unset ZSH_AUTOSUGGEST_USE_ASYNC
 # key bindings when it loads). One feature per file; rename to *.off to disable one.
 for f in $HOME/.zsh/plugins/*.zsh(N); do source $f; done; unset f
 source $HOME/.zsh/aliases.zsh
-
-# ---------- completion ----------
-zstyle ':completion:*' menu select
-zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}'
