@@ -9,10 +9,10 @@ Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
 |---|---|---|
 | `zshenv` `zprofile` `zshrc` | startup | The files zsh reads. `~/.zshenv`, `~/.zprofile`, `~/.zshrc` are symlinks to these, so anything an installer appends shows up in `git diff`. `zshrc` sets options and the load order. |
 | `path.zsh` | core | Every PATH entry, in one list. |
-| `aliases.zsh` | core | Aliases (`adal name "cmd"` appends here). |
+| `aliases.sh` | core | Aliases for **zsh and fish** (`alias name='cmd'` lines). Fish turns each into an abbreviation. `adal name "cmd"` (either shell) appends here. |
 | `plugins.txt` | core | Third-party plugins. `antidote update` updates them all. |
 | `secrets.zsh` | core | API keys. **Gitignored**; fish reads it too. |
-| `plugins/` | features | Your own plugins, one feature per file (`zoxide.zsh`, `direnv.zsh`, `history-search.zsh`, `completion.zsh`, `starship.zsh`). Loaded after the third-party ones. Rename to `*.off` to disable. |
+| `plugins/` | features | Your own plugins, one feature per file (`atuin.zsh`, `zoxide.zsh`, `direnv.zsh`, `completion.zsh`, `starship.zsh`; `history-search.zsh` is the fallback when atuin is missing). Loaded after the third-party ones. Rename to `*.off` to disable. |
 | `bin/` | commands | Programs on PATH, any language: `bin/rm-bag` runs as `rm-bag` in every shell (zsh, fish, agents). |
 | `functions/` | shell functions | zsh functions, autoloaded. Only for what must change the current shell (`cd`, venv activation) and helpers like `eval-cache`. |
 | `completions/` | completions | Tab completion: `_<name>` for command `<name>`. |
@@ -34,6 +34,8 @@ Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
 - **A feature or tool integration**: `plugins/<feature>.zsh`. For a tool's init script use
   `eval-cache <tool> "<tool> init zsh"` (cached, refreshes after upgrades).
 - **A third-party plugin**: a line in `plugins.txt` (add `kind:defer` unless it must load first).
+- **An alias**: `adal name "command"` in zsh or fish, or edit `aliases.sh`. It must be valid in both
+  shells (plain commands, pipes, `&&`, `"$(…)"`); zsh-only things go in `zshrc` or `plugins/`.
 - **A PATH entry**: `path.zsh` (and `fish_add_path` in fish's config).
 
 ## Shells
@@ -41,6 +43,18 @@ Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
 - `rexshell fish|zsh` — which shell new REX tabs start (zsh stays the login shell).
 - Fish config lives in `~/.config/fish`; it shares `bin/` and `secrets.zsh`.
 - In agent shells (no terminal / `CLAUDECODE` set) `cd` is the real `cd`, not zoxide.
+
+## History (atuin)
+
+zsh and fish share one history in a local database (`~/.atuin`, no account, no sync).
+
+- **Up**: commands run in this git repo (elsewhere: this folder) that start with what you typed.
+  Enter runs it, Tab puts it on the line to edit, Esc puts back what you had.
+- **Ctrl+R**: fuzzy search all history; Ctrl+R again in the list cycles the scope
+  (all → host → session → folder → repo).
+- Grey suggestions while typing still come from zsh's own history (atuin's would add ~12 ms per key).
+- Agent shells (Claude Code) don't load atuin, so their commands stay out of your history.
+- Config: `~/.atuin/config.toml`. Commands starting with a space aren't recorded.
 
 ## Prompt
 

@@ -1,5 +1,5 @@
 # zshrc — interactive shells. ~/.zshrc is a symlink to this file.
-# Layout: path.zsh · aliases.zsh · plugins.txt · secrets.zsh (core config, here at the root)
+# Layout: path.zsh · aliases.sh · plugins.txt · secrets.zsh (core config, here at the root)
 #         plugins/ (your own features) · bin/ (commands) · functions/ (shell functions)
 #         completions/ (tab completion)
 
@@ -14,6 +14,7 @@ fi
 
 # ---------- core config ----------
 export EDITOR=nvim VISUAL=nvim
+export ipaddr="192.168.1.117"
 export TMPS_DIR=$HOME/System/templates
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ENV_HINTS=1
 source $HOME/.zsh/path.zsh             # also loaded by zprofile; repeated for non-login shells
@@ -44,6 +45,10 @@ autoload -Uz $HOME/.zsh/functions/*(N.:t)
 # options: extended globs; cd keeps a stack of recent dirs (`-`, `1`..`9`, `dirh` lists it)
 setopt extended_glob auto_pushd pushd_ignore_dups pushd_minus pushd_silent
 
+# named directories: `cd ~icloud`, `ls ~vault/…` (fish: $icloud, $vault)
+hash -d icloud="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
+hash -d vault="$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents"
+
 # ---------- third-party plugins (antidote) ----------
 # List: plugins.txt. Downloads: ~/.local/share/antidote. Generated loader: ~/.cache/zsh
 # (rebuilt when plugins.txt changes). Update everything with `antidote update`.
@@ -60,4 +65,4 @@ zsh-defer unset ZSH_AUTOSUGGEST_USE_ASYNC
 # After third-party plugins on purpose, so yours win (zephyr's editor plugin resets all
 # key bindings when it loads). One feature per file; rename to *.off to disable one.
 for f in $HOME/.zsh/plugins/*.zsh(N); do source $f; done; unset f
-source $HOME/.zsh/aliases.zsh
+source $HOME/.zsh/aliases.sh   # shared with fish

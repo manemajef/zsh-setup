@@ -15,6 +15,9 @@ zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}'   # case-insensitiv
 bindkey -M menuselect '^?' send-break
 bindkey -M menuselect '^H' send-break
 
+# Rebuild completions now (normally automatic, see below)
+alias compreset='run_compinit -f && print "completions rebuilt"'
+
 # ---------- where completions come from ----------
 # 1. Tools installed by brew put _tool in /opt/homebrew/share/zsh/site-functions.
 # 2. Yours: ~/.zsh/completions/_name.

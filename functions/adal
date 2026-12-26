@@ -1,12 +1,14 @@
-  local name="$1"
-  local cmd="$2"
-  local file="$HOME/.zsh/aliases.zsh"
-
-  if [[ -z "$name" || -z "$cmd" ]]; then
-    echo "Usage: adal <name> \"command\""
-    return 1
-  fi
-
-  echo "alias $name=\"$cmd\"" >> "$file"
-  alias "$name=$cmd"   # usable right away in this shell too
-  echo "✅ Added: alias $name=\"$cmd\" to $file"
+# adal NAME "COMMAND" — add an alias for good: appends to ~/.zsh/aliases.sh (shared with
+# fish, which has its own adal writing the same file) and defines it in this shell now.
+local name=$1 cmd=$2 file=$HOME/.zsh/aliases.sh
+if [[ -z $name || -z $cmd ]]; then
+  print 'Usage: adal <name> "command"'; return 1
+fi
+if grep -qE "^alias ${name}=" $file; then
+  print "adal: $name already exists in $file"; return 1
+fi
+local sq="'" esc="'\\''"            # ' inside single quotes is written '\''
+local line="alias $name='${cmd//$sq/$esc}'"
+print -r -- $line >> $file
+alias -- "$name=$cmd"
+print -r -- "✅ Added to $file: $line"
