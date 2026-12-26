@@ -1,0 +1,12 @@
+#!/bin/sh
+# crun FILE.c — compile to ./out/<name> and run it
+src="$1"
+[ -n "$src" ] || { echo 'Usage: crun <source.c>' >&2; exit 1; }
+[ -f "$src" ] || { echo "Error: '$src' not found" >&2; exit 1; }
+name=$(basename "$src"); name="${name%.*}"
+out="./out/$name"
+mkdir -p ./out
+echo "🔧 Compiling $src → $out"
+gcc "$src" -o "$out" || { echo '❌ Compilation failed'; exit 1; }
+echo "▶️  Running $out"
+exec "$out"

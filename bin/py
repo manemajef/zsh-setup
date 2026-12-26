@@ -1,0 +1,3 @@
+#!/bin/sh
+# py 'expr' — run Python with math imported, e.g. py 'print(sqrt(2))'
+exec python3 -c "from math import *; $*"

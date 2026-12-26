@@ -1,7 +1,0 @@
-# rexshell [fish|zsh] — choose the shell new REX tabs start in (no arg: show it)
-case $1 in
-  fish) touch ~/.zsh/.rex-fish; print 'New REX tabs: fish  (this tab: exec fish)' ;;
-  zsh)  rm -f ~/.zsh/.rex-fish; print 'New REX tabs: zsh  (this tab: exec zsh -l)' ;;
-  '')   [[ -e ~/.zsh/.rex-fish ]] && print fish || print zsh ;;
-  *)    print 'usage: rexshell [fish|zsh]'; return 1 ;;
-esac

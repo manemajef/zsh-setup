@@ -1,0 +1,31 @@
+#!/bin/zsh
+# vm [up|down|kill|pause|status|ssh [cmd]] — control the UTM VM (default: status)
+name=${OS_VM:-OS26} host=${OS_VM_HOST:-os26}
+case ${1:-status} in
+  up)
+    if ! utmctl status $name | grep -q started; then
+      flags=()
+      utmctl start --help 2>&1 | grep -q -- --hide && flags=(--hide)
+      utmctl start $flags $name || exit
+    fi
+    printf 'waiting for %s' $host
+    for i in {1..45}; do
+      ssh -o ConnectTimeout=2 -o BatchMode=yes $host true 2>/dev/null && { print ' ✓'; exit 0 }
+      printf .; sleep 2
+    done
+    print ' timed out'; exit 1 ;;
+  down)
+    utmctl status $name | grep -q stopped && { print "$name already stopped"; exit 0 }
+    utmctl stop --request $name || exit
+    printf 'shutting down %s' $name
+    for i in {1..30}; do
+      utmctl status $name | grep -q stopped && { print ' ✓'; exit 0 }
+      printf .; sleep 1
+    done
+    print ' forcing'; utmctl stop --force $name ;;
+  kill)   utmctl stop --kill $name ;;
+  pause)  utmctl suspend $name ;;
+  status) utmctl status $name ;;
+  ssh)    shift; ssh $host "$@" ;;
+  *)      print 'usage: vm [up|down|kill|pause|status|ssh [cmd]]'; exit 1 ;;
+esac

@@ -1,121 +1,35 @@
-# Ridiculously Fast Zsh Config
+# ~/.zsh
 
-_Antidote zsh config_
+Lean zsh: [antidote](https://github.com/mattmc3/antidote) + zephyr defaults + two plugins.
+Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
 
-## Proof
+## Layout
 
-**Using [`zsh-bench`](https://github.com/romkatv/zsh-bench)**
+| Path | What |
+|---|---|
+| `zshenv` `zprofile` `zshrc` | The files zsh reads. `~/.zshenv`, `~/.zprofile`, `~/.zshrc` are symlinks to these, so anything an installer appends shows up in `git diff`. |
+| `plugins.txt` | Plugin list. `antidote update` updates them all. |
+| `path.zsh` | Every PATH entry, in one list. |
+| `aliases.zsh` | Aliases. |
+| `tools.zsh` | Cached init for zoxide, direnv (refreshes itself after upgrades). |
+| `secrets.zsh` | API keys. **Gitignored**; fish reads it too. |
+| `bin/` | Scripts, on PATH: `bin/rm-bag` runs as `rm-bag` in any shell (zsh, fish, agents). |
+| `functions/` | Shell functions (only for things that must change the current shell, like `cd`), and `_name` completion files. |
+| `.plugins/` | Plugin downloads (gitignored). |
+| `~/.cache/zsh/` | Completion dump, tool-init cache, generated plugin loader. |
 
-```zsh
-❯ ~/.zsh/bench/zsh-bench
-==> benchmarking login shell of user rotemsemah ...
-creates_tty=0
-has_compsys=0
-has_syntax_highlighting=0
-has_autosuggestions=0
-has_git_prompt=0
-first_prompt_lag_ms=53.217
-first_command_lag_ms=53.570
-command_lag_ms=7.408
-input_lag_ms=10.171
-exit_time_ms=42.178
+## Adding things
 
-```
+- **A command** (sh, zsh, python…): create `bin/<name>` with a shebang (`#!/bin/sh`,
+  `#!/usr/bin/env python3`), then `chmod +x bin/<name>`. Python that needs packages:
+  `#!/usr/bin/env -S uv run --script` with inline dependencies.
+- **A function that changes the shell** (cd, activate, export): `functions/<name>`
+  holding just the body. Fish needs its own copy in `~/.config/fish/functions/`.
+- **A completion**: `functions/_<name>` (starts with `#compdef <name>`); run `compreset`.
+- **A PATH entry**: add it to `path.zsh` (and `fish_add_path` in fish's config).
 
-> So Fast u can barley see the prompt loading
+## Shells
 
-**What you get:**
-
-> A minimal `oh-my-zsh` like shell with 10x less load time
-
-- Aggresivly optimized setup
-- Syntax highlighting
-- Autosuggestions
-- Intractive
-- 260+ completions (docker, kubectl, npm, git, etc.)
-- History substring search
-- Vi mode
-- Pure prompt
-- costum place for aliases plugin configs and more
-
-**How:** Aggressive deferring + static plugin loading + optimized compinit caching
-
----
-
-## Installation
-
-```bash
-git clone https://github.com/manemajef/zsh-setup.git ~/.zsh
-brew install antidote
-echo "source ~/.zsh/zshrc" >> ~/.zshrc
-exec zsh
-```
-
----
-
-## Structure
-
-```
-~/.zsh/
-├── zshrc                # Main config
-├── antidote/
-│   ├── plugins.txt      # Plugin list (edit this)
-│   └── plugins.zsh      # Generated bundle
-├── functions/           # Custom funcs + completions (_name)
-├── plugins/             # Custom configs
-└── aliases.zsh          # Your aliases
-```
-
----
-
-## Usage
-
-**Add a plugin:**
-
-```bash
-echo "user/repo" >> ~/.zsh/antidote/plugins.txt
-exec zsh
-```
-
-**Add aliases:**
-
-```bash
-echo "alias gs='git status'" >> ~/.zsh/aliases.zsh
-```
-
-**Benchmark:**
-
-```bash
-zbench      # Average of 10 runs
-```
-
----
-
-## Plugins Included
-
-- `zsh-defer` - Deferred loading engine
-- `zsh-completions` - 260+ extra completions
-- `zsh-syntax-highlighting` - Syntax colors
-- `zsh-autosuggestions` - Command suggestions
-- `zsh-history-substring-search` - Better history
-- `zsh-you-should-use` - Reminds you of aliases
-- `z` - Smart directory jumping
-
-All deferred except core completions = instant prompt
-
----
-
-## Performance Tips
-
-Current optimizations:
-
-- ✅ Static plugin bundles (no dynamic loading)
-- ✅ Deferred plugin loading (via `kind:defer`)
-- ✅ Completion cache (24hr rebuild cycle)
-- ✅ Minimal OMZ (only git lib/plugin)
-
-**Benchmark yourself:**
-
-```bash
-/usr/bin/time zsh -i -c exit
-```
+- `rexshell fish|zsh` — which shell new REX tabs start (zsh stays the login shell).
+- Fish config lives in `~/.config/fish`; it shares `bin/` and `secrets.zsh`.
+- In agent shells (no terminal / `CLAUDECODE` set) `cd` is the real `cd`, not zoxide.

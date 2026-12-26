@@ -1,24 +1,19 @@
-# Secrets and sensitive data
+# Secrets (never commit)
+secrets.zsh
 secret.zsh
-.cache
-# Generated/cache files
-.zcompdump*
+
+# Plugin downloads (antidote) — re-cloned from plugins.txt
+.plugins/
+
+# Local state
+.rex-fish
+
+# Generated / compiled
 *.zwc
+.zcompdump*
 
-# Plugin manager generated files
-.zsh_plugins.zsh
-.antidote-plugins/
-
-# Archive/backup directories
-archive/
-
-# System files
+# System / editor
 .DS_Store
 *.swp
 *.swo
 *~
-
-# Symlinks (users will create their own)
-zshrc
-links/
-.rex-fish

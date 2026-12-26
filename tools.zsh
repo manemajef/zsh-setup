@@ -1,7 +1,7 @@
-# Tool init scripts, cached. A cache is rebuilt automatically when the tool's
-# binary is newer than it (e.g. after `brew upgrade`), so nothing to clear by hand.
+# tools.zsh — init scripts for CLI tools, cached. A cache is rebuilt automatically
+# when the tool's binary is newer than it (e.g. after `brew upgrade`); nothing to clear by hand.
 
-EVAL_CACHE_DIR="$HOME/.zsh/.cache"
+EVAL_CACHE_DIR="$HOME/.cache/zsh/eval"
 [[ -d "$EVAL_CACHE_DIR" ]] || mkdir -p "$EVAL_CACHE_DIR"
 _eval_cache() {
     local name="$1"

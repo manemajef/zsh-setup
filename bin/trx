@@ -1,0 +1,5 @@
+#!/bin/zsh
+# trx — remove LaTeX build files in the current directory
+files=( *.aux(N) *.fdb_latexmk(N) *.fls(N) *.log(N) *.synctex.gz(N) )
+(( $#files )) && rm -- $files
+exit 0

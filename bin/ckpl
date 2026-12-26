@@ -1,0 +1,18 @@
+#!/bin/zsh
+# ckpl — list non-Apple launch agents/daemons and running non-Apple launchd jobs
+RED='\033[0;31m' BLUE='\033[0;34m' BOLD='\033[1m' NC='\033[0m'
+print "${BOLD}--- Scanning for Non-Apple Persistence Files ---${NC}\n"
+for dir in ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons; do
+  [[ -d $dir ]] || continue
+  print "${BLUE}Checking: $dir${NC}"
+  results=( $dir/*.plist(N) )
+  results=( ${results:#*com.apple*} ); results=( ${results:#*E285*} )
+  if (( $#results )); then
+    for f in $results; do print "  ${RED}Found:${NC} ${f:t}"; done
+  else
+    print "  (Clean - No non-Apple files found)"
+  fi
+  print
+done
+print "${BOLD}--- Checking Active User Processes (launchctl) ---${NC}"
+launchctl list | grep -v com.apple | grep -v 'application\.' | awk '{print "  " $3}' | grep -v '^  -$'

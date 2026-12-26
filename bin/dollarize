@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+r"""dollarize FILE — convert \( \) and \[ \] math delimiters to $ and $$ in place."""
+import re
+import sys
+from pathlib import Path
+
+if len(sys.argv) != 2:
+    sys.exit("Usage: dollarize <filename>")
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+text = re.sub(r"\\\((.*?)\\\)", lambda m: f"${m[1].strip()}$", text, flags=re.DOTALL)
+text = re.sub(r"\\\[(.*?)\\\]", lambda m: f"$$\n{m[1].strip()}\n$$", text, flags=re.DOTALL)
+path.write_text(text, encoding="utf-8")

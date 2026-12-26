@@ -1,0 +1,5 @@
+#!/bin/sh
+# plug-sync — copy the explorer plugin build into the sync vault
+dst=~/obsidian/plugin-sync/.obsidian/plugins/explorer
+src=~/projects/explorer
+rm "$dst"/* && cp "$src"/main.* "$src"/styles.css "$src"/data.json "$src"/manifest.json "$dst"/ && echo Done

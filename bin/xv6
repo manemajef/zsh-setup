@@ -1,0 +1,4 @@
+#!/bin/sh
+# xv6 [dir] — start the VM and open ~/<dir> (default xv6-hw1) on it in VS Code
+vm up || exit
+exec code --remote ssh-remote+os26 "/home/rotemsemah/${1:-xv6-hw1}"

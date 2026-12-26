@@ -1,0 +1,6 @@
+#!/bin/sh
+# appmem — memory per .app, top 20
+ps -Ao rss=,args= \
+  | sed -nE 's|^ *([0-9]+) .*/([^/]+\.app)/.*|\1 \2|p' \
+  | awk '{rss=$1; $1=""; sub(/^ /,""); mem[$0]+=rss} END {for (a in mem) printf "%7.0f MB  %s\n", mem[a]/1024, a}' \
+  | sort -rn | head -20

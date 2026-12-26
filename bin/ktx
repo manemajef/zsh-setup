@@ -1,4 +1,6 @@
-cat <<'INNEREOF' | pbcopy
+#!/bin/sh
+# ktx — copy a KaTeX LTR style injector
+cat <<'JS' | pbcopy
 const style = document.createElement("style");
 style.textContent = `
 .katex {
@@ -7,5 +9,5 @@ style.textContent = `
 }
 `;
 document.head.appendChild(style);
-INNEREOF
-echo "coppied"
+JS
+echo coppied

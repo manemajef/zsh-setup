@@ -1,0 +1,5 @@
+#!/bin/sh
+# cptmp NAME — copy the template $TMPS_DIR/NAME to the clipboard
+file="${TMPS_DIR:-$HOME/System/templates}/$1"
+[ -f "$file" ] || { echo "File not found: $file" >&2; exit 1; }
+pbcopy < "$file"

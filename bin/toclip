@@ -1,0 +1,3 @@
+#!/bin/sh
+# toclip — OCR to clipboard
+exec ~/Scripts/ocr_clip/.venv/bin/python ~/Scripts/ocr_clip/main.py "$@"

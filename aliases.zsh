@@ -49,10 +49,6 @@ alias md2dx="pbpaste | pandoc -f markdown -t docx | pbcopy"
 
 alias p2v='ffmpeg -framerate 24 -pattern_type glob -i "*.png" -pix_fmt yuv420p out.mp4'
 alias rp2v='ffmpeg -framerate 24 -pattern_type glob -i "*.png" -vf "reverse" -pix_fmt yuv420p reversed.mp4'
-alias appmem='ps -Ao rss,args | grep -E "\\.app/" | sed
-  "s|.*/\([^/]*\.app\)/.*|\1|" | awk "{mem[\$2]+=\$1} END {for(a in mem) printf
-  \"%7.0f MB  %s\n\", mem[a]/1024, a}" | sort -rn | head -20'
-alias plug-sync="rm ~/obsidian/plugin-sync/.obsidian/plugins/explorer/* && cp ~/projects/explorer/main.* ~/projects/explorer/styles.css ~/projects/explorer/data.json ~/projects/explorer/manifest.json ~/obsidian/plugin-sync/.obsidian/plugins/explorer/ && echo 'Done'"
 alias gcam="git commit --amend --no-edit"
 # alias code="cursor"
 alias kill-marimo="pkill -f 'marimo\._ipc\.launch_kernel'"
