@@ -39,7 +39,7 @@ export ipaddr="192.168.1.117"
 alias kill-marimo='pkill -f marimo._ipc.launch_kernel'
 alias cldr='claude --dangerously-skip-permissions'
 alias tmptex='cat ~/System/templates/he.tex | pbcopy'
-alias gmdev='gco main && g merge dev && gco dev'
+alias gmdev='git checkout main && git merge dev && git checkout dev'
 alias cptex="cat ~/System/templates/he-header.tex | pbcopy"
 alias texify="~/Scripts/md2tex/run-md2tex"
 alias skim="open -a Skim"
@@ -59,3 +59,16 @@ alias kill-marimo="pkill -f 'marimo\._ipc\.launch_kernel'"
 alias rm-blur="defaults write -g MPV8 -bool false"
 alias add-blur="defaults delete -g MPV8"
 alias add-bg="~/Documents/Blender/scripts/qblox-white.sh"
+
+# git (the oh-my-zsh aliases you actually used; same set as the fish abbreviations)
+alias g='git'
+alias ga='git add'
+alias gc='git commit --verbose'
+alias gp='git push'
+alias gco='git checkout'
+alias gst='git status'
+alias gd='git diff'
+alias gl='git pull'
+alias gb='git branch'
+alias gcb='git checkout -b'
+alias grmc='git rm --cached'
