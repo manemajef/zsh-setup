@@ -12,7 +12,7 @@ Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
 | `aliases.zsh` | core | Aliases (`adal name "cmd"` appends here). |
 | `plugins.txt` | core | Third-party plugins. `antidote update` updates them all. |
 | `secrets.zsh` | core | API keys. **Gitignored**; fish reads it too. |
-| `plugins/` | features | Your own plugins, one feature per file (`zoxide.zsh`, `direnv.zsh`, `history-search.zsh`). Loaded after the third-party ones. Rename to `*.off` to disable. |
+| `plugins/` | features | Your own plugins, one feature per file (`zoxide.zsh`, `direnv.zsh`, `history-search.zsh`, `starship.zsh`). Loaded after the third-party ones. Rename to `*.off` to disable. |
 | `bin/` | commands | Programs on PATH, any language: `bin/rm-bag` runs as `rm-bag` in every shell (zsh, fish, agents). |
 | `functions/` | shell functions | zsh functions, autoloaded. Only for what must change the current shell (`cd`, venv activation) and helpers like `eval-cache`. |
 | `completions/` | completions | Tab completion: `_<name>` for command `<name>`. |
@@ -37,3 +37,9 @@ Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
 - `rexshell fish|zsh` — which shell new REX tabs start (zsh stays the login shell).
 - Fish config lives in `~/.config/fish`; it shares `bin/` and `secrets.zsh`.
 - In agent shells (no terminal / `CLAUDECODE` set) `cd` is the real `cd`, not zoxide.
+
+## Prompt
+
+`ZSH_PROMPT` in `zshrc` picks `pure` (default; git info loads asynchronously, so Enter
+never waits) or `starship` (same config as fish, `~/.config/starship.toml`; waits for
+git each prompt). Try one shell with `ZSH_PROMPT=starship zsh`.

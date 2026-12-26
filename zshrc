@@ -19,6 +19,11 @@ export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ENV_HINTS=1
 source $HOME/.zsh/path.zsh             # also loaded by zprofile; repeated for non-login shells
 [[ -f $HOME/.zsh/secrets.zsh ]] && source $HOME/.zsh/secrets.zsh
 
+# ---------- prompt: pure | starship ----------
+# Change the default here. Try the other one in a single shell: ZSH_PROMPT=starship zsh
+: ${ZSH_PROMPT:=pure}
+is-pure-prompt() { [[ $ZSH_PROMPT == pure ]] }   # plugins.txt loads pure only if true
+
 # ---------- settings plugins read when they load ----------
 zstyle ':zephyr:plugin:history' histfile $HOME/.zsh_history   # keep the existing file
 zstyle ':zephyr:plugin:editor' key-bindings emacs            # EDITOR=nvim would pick vi mode

@@ -1,8 +1,9 @@
 # Lean setup. `antidote update` updates everything below.
 # Loaded by `antidote load` in antidote.zsh (it rebuilds plugins.zsh when this file changes).
 
-# ---------- prompt (async git info) + deferral helper ----------
-sindresorhus/pure
+# ---------- prompt + deferral helper ----------
+# pure: async git info. Loaded only when ZSH_PROMPT=pure (see zshrc); else plugins/starship.zsh.
+sindresorhus/pure conditional:is-pure-prompt
 romkatv/zsh-defer
 
 # ---------- sane defaults, maintained by antidote's author ----------
