@@ -9,10 +9,11 @@ Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
 |---|---|
 | `zshenv` `zprofile` `zshrc` | The files zsh reads; `zshrc` sets options and decides what loads in which order. `~/.zshenv`, `~/.zprofile`, `~/.zshrc` are symlinks to these, so anything an installer appends shows up in `git diff`. |
 | `plugins.txt` | Plugin list. `antidote update` updates them all. |
-| `path.zsh` | Every PATH entry, in one list. |
-| `aliases.zsh` | Aliases. |
-| `tools.zsh` | Cached init for zoxide, direnv (refreshes itself after upgrades). |
-| `keys.zsh` | Key bindings (Up/Down history prefix search). |
+| `conf.d/` | Your config pieces; `zshrc` loads every `*.zsh` here (alphabetically). |
+| `conf.d/path.zsh` | Every PATH entry, in one list. |
+| `conf.d/aliases.zsh` | Aliases (`adal name "cmd"` appends here). |
+| `conf.d/tools.zsh` | Cached init for zoxide, direnv (refreshes itself after upgrades). |
+| `conf.d/keys.zsh` | Key bindings (Up/Down history prefix search). |
 | `secrets.zsh` | API keys. **Gitignored**; fish reads it too. |
 | `bin/` | Scripts, on PATH: `bin/rm-bag` runs as `rm-bag` in any shell (zsh, fish, agents). |
 | `functions/` | Shell functions (only for things that must change the current shell, like `cd`), and `_name` completion files. |
@@ -27,7 +28,8 @@ Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
 - **A function that changes the shell** (cd, activate, export): `functions/<name>`
   holding just the body. Fish needs its own copy in `~/.config/fish/functions/`.
 - **A completion**: `functions/_<name>` (starts with `#compdef <name>`); run `compreset`.
-- **A PATH entry**: add it to `path.zsh` (and `fish_add_path` in fish's config).
+- **More config** (e.g. a tool's settings): a new `conf.d/<topic>.zsh`; it's loaded automatically.
+- **A PATH entry**: add it to `conf.d/path.zsh` (and `fish_add_path` in fish's config).
 
 ## Shells
 

@@ -1,11 +1,12 @@
   local name="$1"
   local cmd="$2"
-  local file="$HOME/.zsh/aliases.zsh"
+  local file="$HOME/.zsh/conf.d/aliases.zsh"
 
   if [[ -z "$name" || -z "$cmd" ]]; then
-    echo "Usage: add_alias <aliasName> \"command\""
+    echo "Usage: adal <name> \"command\""
     return 1
   fi
 
   echo "alias $name=\"$cmd\"" >> "$file"
+  alias "$name=$cmd"   # usable right away in this shell too
   echo "✅ Added: alias $name=\"$cmd\" to $file"

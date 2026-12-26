@@ -1,5 +1,5 @@
 # zshrc — interactive shells. ~/.zshrc is a symlink to this file.
-# Layout: plugins.txt (antidote list) · path.zsh · aliases.zsh · tools.zsh · keys.zsh · secrets.zsh
+# Layout: conf.d/*.zsh (your config pieces, all loaded) · plugins.txt (antidote list) · secrets.zsh
 #         functions/ (shell functions + _completions) · bin/ (scripts, on PATH)
 
 # ---------- REX: hand new tabs to fish when `rexshell fish` is set ----------
@@ -15,7 +15,6 @@ fi
 export EDITOR=nvim VISUAL=nvim
 export TMPS_DIR=$HOME/System/templates
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ENV_HINTS=1
-source $HOME/.zsh/path.zsh                # again, for non-login shells (e.g. `zsh` from fish)
 [[ -f $HOME/.zsh/secrets.zsh ]] && source $HOME/.zsh/secrets.zsh
 
 # ---------- settings plugins read when they load ----------
@@ -39,9 +38,6 @@ autoload -Uz $HOME/.zsh/functions/^_*(N.:t)
 # cd keeps a stack of recent dirs (`-`, `1`..`9`, `dirh` to list it)
 setopt auto_pushd pushd_ignore_dups pushd_minus pushd_silent
 
-source $HOME/.zsh/aliases.zsh
-source $HOME/.zsh/tools.zsh
-
 # ---------- plugins (antidote) ----------
 # Downloads live in ~/.zsh/.plugins; the generated loader in ~/.cache/zsh (rebuilt when
 # plugins.txt changes). Update everything with `antidote update`.
@@ -54,7 +50,11 @@ antidote load $HOME/.zsh/plugins.txt $HOME/.cache/zsh/plugins.zsh
 # The plugin force-enables async when it loads, so unset it after its deferred load.
 zsh-defer unset ZSH_AUTOSUGGEST_USE_ASYNC
 
-source $HOME/.zsh/keys.zsh               # key bindings (after plugins: editor plugin sets the keymap)
+# ---------- your config: every conf.d/*.zsh, alphabetically ----------
+# After plugins on purpose: your aliases/keys override plugin defaults (zephyr's editor
+# plugin resets all key bindings when it loads). path.zsh sorts before tools.zsh,
+# which needs the tools on PATH.
+for f in $HOME/.zsh/conf.d/*.zsh(N); do source $f; done; unset f
 
 # ---------- completion ----------
 zstyle ':completion:*' menu select
