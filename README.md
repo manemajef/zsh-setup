@@ -12,7 +12,7 @@ Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
 | `aliases.sh` | core | Aliases for **zsh and fish** (`alias name='cmd'` lines). Fish turns each into an abbreviation. `adal name "cmd"` (either shell) appends here. |
 | `plugins.txt` | core | Third-party plugins. `antidote update` updates them all. |
 | `secrets.zsh` | core | API keys. **Gitignored**; fish reads it too. |
-| `plugins/` | features | Your own plugins, one feature per file (`atuin.zsh`, `zoxide.zsh`, `direnv.zsh`, `completion.zsh`, `starship.zsh`; `history-search.zsh` is the fallback when atuin is missing). Loaded after the third-party ones. Rename to `*.off` to disable. |
+| `plugins/` | features | Your own plugins, one feature per file (`history-search.zsh`, `atuin.zsh`, `zoxide.zsh`, `direnv.zsh`, `completion.zsh`, `starship.zsh`). Loaded after the third-party ones. Rename to `*.off` to disable. |
 | `bin/` | commands | Programs on PATH, any language: `bin/rm-bag` runs as `rm-bag` in every shell (zsh, fish, agents). |
 | `functions/` | shell functions | zsh functions, autoloaded. Only for what must change the current shell (`cd`, venv activation) and helpers like `eval-cache`. |
 | `completions/` | completions | Tab completion: `_<name>` for command `<name>`. |
@@ -48,8 +48,10 @@ Startup ≈ 58 ms to first prompt, ≈ 13 ms per command (`zsh-bench`).
 
 zsh and fish share one history in a local database (`~/.atuin`, no account, no sync).
 
-- **Up**: commands run in this git repo (elsewhere: this folder) that start with what you typed.
-  Enter runs it, Tab puts it on the line to edit, Esc puts back what you had.
+- **Up/Down** (zsh, `plugins/history-search.zsh`): commands that start with what you typed, put
+  right on the line. Ones you ran **in this folder** come first, then the rest, newest first.
+  Down goes back to what you typed. Empty line: plain previous command. Without atuin it's
+  zsh's own prefix search. (Fish keeps its built-in Up.)
 - **Ctrl+R**: fuzzy search all history; Ctrl+R again in the list cycles the scope
   (all → host → session → folder → repo).
 - Grey suggestions while typing still come from zsh's own history (atuin's would add ~12 ms per key).
